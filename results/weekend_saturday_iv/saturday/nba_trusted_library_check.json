@@ -1,0 +1,7 @@
+{
+  "library": "linearmodels IV2SLS",
+  "coefficient_match": true,
+  "all_covariance_elements_match_after_full_FE_df_correction": true,
+  "coefficient_max_absolute_error": 9.43689570931383e-16,
+  "covariance_max_absolute_error": 2.671474153004283e-16
+}

@@ -1,6 +1,6 @@
 # Estimator and inference notes
 
-This folder is NEW work, added locally for the 2026-11-19 progress update. The source repository at main commit 51c94a98731180e5be3415892c6846a0590f0250 contained first stages only. Nothing here is a previously completed project result. No commits or pushes are made.
+The weekend analysis in this folder was added for the 2026-11-19 progress update. The source repository at main commit 51c94a98731180e5be3415892c6846a0590f0250 contained first stages only. Those estimates were exploratory, not previously established causal results. On 2026-11-30, a user-authorized paired weekend/Saturday-only extension was added; see compare_weekend_saturday_iv.py and the dated saturday_iv_plan.md. Its new outputs are isolated under results/weekend_saturday_iv/ and do not overwrite the original results/second_stage_update/ files.
 
 ## Reproduce
 

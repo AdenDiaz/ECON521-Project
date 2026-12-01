@@ -26,6 +26,16 @@ Both stages use home-team-by-season and away-team-by-season effects, year-month 
 
 Weekend may directly affect rest, travel, game timing and matchup selection. NBA estimates are imprecise and change with recorded-hour controls. About 30 home-team clusters, attendance measurement and the exploratory search also limit interpretation. NFL remains calibration only. Raw data and historical analyses are preserved. The analysis input snapshot is `main@51c94a98731180e5be3415892c6846a0590f0250`; frozen handoff artifacts describe their original local-delivery status, before the user subsequently authorized GitHub publication.
 
+## November 30 paired Saturday-only analysis
+
+The new [paired report](results/weekend_saturday_iv/analysis_report.md) reruns the weekend benchmark and adds a Saturday-only instrument on identical MLB/NBA samples, controls, fixed effects, and two-way home-team/date clustered inference. All earlier work remains in its original folders. The user-requested Saturday-only estimates are +0.233 percentage points per 1,000 fans for MLB (95% interval −0.018 to +0.484) and −0.532 for NBA (−2.036 to +0.973); both intervals include zero. The corresponding adjusted attendance shifts are +5,786 fans and +1,079 fans. Weekend benchmark estimates in the same run are +0.276 pp for MLB and −1.089 pp for NBA.
+
+The paired NBA first-stage Wald F statistics are 46.82 for weekend and 73.57 for Saturday-only. The low NBA F in the submitted slides (classical partial F 1.72; home-team clustered Wald F 2.95) belongs to the earlier NFL-calibrated previous-game-closeness design. Relevance does not establish the exclusion restriction: rest, travel, game timing, and schedule selection remain possible direct paths. The report includes the identifying assumption, exclusion discussion, raw-file-to-estimation counts, summary statistics, the complete candidate inventory, Anderson–Rubin sets, and figures.
+
+The NFL is excluded because 89% of its available games are weekend games, mostly Sundays, leaving a small and selected weekday comparison in a schedule where day-of-week also tracks rest and travel. The one-coefficient linear IV estimates summarize attendance changes induced by the binary instrument; they do not test diminishing returns.
+
+Reproduce this paired run with `python scripts/second_stage_update/compare_weekend_saturday_iv.py`. It writes only to `results/weekend_saturday_iv/`.
+
 ## League scope
 
 - **MLB and NBA:** historical first stages and new preliminary game-outcome models.
@@ -65,6 +75,8 @@ Because no tested close-game threshold meets F > 10, the processed first-stage s
 | `references/seed_paper/` | Seed paper for the presentation. |
 | `scripts/second_stage_update/` | New preliminary weekend IV analysis, decision record, validation and inference sensitivity. |
 | `results/second_stage_update/` | New outcome estimates, diagnostics, AR sets, sample manifests, data audit and provenance. |
+| `scripts/second_stage_update/compare_weekend_saturday_iv.py` | Re-estimates weekend and Saturday-only instruments side by side without overwriting the earlier results. |
+| `results/weekend_saturday_iv/` | Paired model results, summary statistics, source-row manifests, full candidate catalog, AR sets, figures, audit and provenance. |
 | `presentations/2026-11-19_progress/` | Reviewed 12-slide PDF, editable PPTX and authoring source. |
 | `reports/2026-11-19_progress/` | Research report, sources, figures, review and frozen reproducibility bundle. |
 
@@ -79,6 +91,7 @@ python -m pip install -r scripts/second_stage_update/requirements.lock.txt
 python scripts/second_stage_update/weekend_iv.py
 python scripts/second_stage_update/validate_main.py
 python scripts/second_stage_update/franchise_cluster_sensitivity.py
+python scripts/second_stage_update/compare_weekend_saturday_iv.py
 ```
 
 See [estimator and reproduction notes](scripts/second_stage_update/README.md). To reproduce the historical cleaning and exploratory screens separately:
