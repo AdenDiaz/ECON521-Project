@@ -63,3 +63,20 @@ A coefficient of .01 means 1 percentage point higher home-win probability per 1,
 Weekend games can directly alter rest, travel, clock time, broadcast assignment, opponent selection and player usage. Rest/prior-form controls and finer calendar FE cannot establish exclusion. A positive average attendance response does not prove monotonicity. The instrument search involved multiple candidates and closeness thresholds, making relevance findings exploratory. No inference here corrects for instrument-search selection.
 
 NFL has valid recorded attendance and 4,798 decisive outcomes, but 4,275/4,808 games fall on weekends (mostly Sunday). The retained role is calibration. This is a design/support limitation requiring new league-specific work, not a claim that NFL outcomes are absent.
+
+## December 1 COVID-excluded extension
+
+The paired weekend/Saturday-only models now also use the available MLB and NBA regular-season data dated 2001 onward. They retain pre-COVID games and post-reopening games while excluding the specified limited-attendance periods. This is a separate extension; it does not overwrite results/second_stage_update/ or results/weekend_saturday_iv/.
+
+- MLB omits all of 2020 and dates through July 30, 2021; it retains July 31, 2021 onward.
+- NBA omits full 2019-20 and 2020-21 seasons and retains 2021-22 onward.
+- Model construction uses the complete cleaned game history for prior-game controls, but only games outside the excluded current-game periods enter estimation.
+- The report includes source-file counts, each estimation-sample N, summary statistics, model results, weak-IV-robust Anderson-Rubin sets, sample manifests, figures, and input hashes.
+
+Reproduce from the repository root with:
+
+```text
+python scripts/second_stage_update/covid_excluded_iv.py
+```
+
+Outputs are isolated under results/weekend_saturday_iv_covid_excluded/.

@@ -36,6 +36,14 @@ The NFL is excluded because 89% of its available games are weekend games, mostly
 
 Reproduce this paired run with `python scripts/second_stage_update/compare_weekend_saturday_iv.py`. It writes only to `results/weekend_saturday_iv/`.
 
+## December 1 COVID-excluded re-estimation
+
+The [COVID-excluded report](results/weekend_saturday_iv_covid_excluded/analysis_report.md) extends the paired models through the available 2025/2024–25 records, retaining the 2001 lower bound and excluding MLB's 2020 season and dates through July 30, 2021, plus the full NBA 2019–20 and 2020–21 seasons. It reports Saturday-only and weekend instruments on identical samples and leaves both earlier result sets unchanged.
+
+The Saturday-only 2SLS estimates are +0.209 percentage points per 1,000 fans for MLB (95% interval −0.003 to +0.422) and −0.614 for NBA (−1.878 to +0.651). Both intervals include zero. Main N is 56,107 for MLB (33 home-team/4,181 date clusters) and 26,972 for NBA (30/3,598). In the same rerun, the weekend estimates are +0.239 pp for MLB (95% interval +0.073 to +0.404) and −1.314 pp for NBA (−3.008 to +0.380). These remain exploratory because the exclusion restriction is unresolved.
+
+Reproduce with `python scripts/second_stage_update/covid_excluded_iv.py`. It writes only to `results/weekend_saturday_iv_covid_excluded/`.
+
 ## League scope
 
 - **MLB and NBA:** historical first stages and new preliminary game-outcome models.
@@ -77,6 +85,8 @@ Because no tested close-game threshold meets F > 10, the processed first-stage s
 | `results/second_stage_update/` | New outcome estimates, diagnostics, AR sets, sample manifests, data audit and provenance. |
 | `scripts/second_stage_update/compare_weekend_saturday_iv.py` | Re-estimates weekend and Saturday-only instruments side by side without overwriting the earlier results. |
 | `results/weekend_saturday_iv/` | Paired model results, summary statistics, source-row manifests, full candidate catalog, AR sets, figures, audit and provenance. |
+| `scripts/second_stage_update/covid_excluded_iv.py` | Extends paired IV models through post-reopening seasons while applying the requested MLB/NBA COVID exclusions. |
+| `results/weekend_saturday_iv_covid_excluded/` | COVID-excluded paired estimates, raw/sample counts, summary statistics, manifests, candidate catalog, AR sets, figures, audit and provenance. |
 | `presentations/2026-11-19_progress/` | Reviewed 12-slide PDF, editable PPTX and authoring source. |
 | `reports/2026-11-19_progress/` | Research report, sources, figures, review and frozen reproducibility bundle. |
 
@@ -92,6 +102,7 @@ python scripts/second_stage_update/weekend_iv.py
 python scripts/second_stage_update/validate_main.py
 python scripts/second_stage_update/franchise_cluster_sensitivity.py
 python scripts/second_stage_update/compare_weekend_saturday_iv.py
+python scripts/second_stage_update/covid_excluded_iv.py
 ```
 
 See [estimator and reproduction notes](scripts/second_stage_update/README.md). To reproduce the historical cleaning and exploratory screens separately:
