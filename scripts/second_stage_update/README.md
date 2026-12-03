@@ -80,3 +80,16 @@ python scripts/second_stage_update/covid_excluded_iv.py
 ```
 
 Outputs are isolated under results/weekend_saturday_iv_covid_excluded/.
+
+
+## December 2 1966-start strike/COVID/novelty extension
+
+`saturday_iv_1966_strike_exclusions.py` estimates MLB/NBA Saturday-only first stages, reduced forms, OLS comparisons, and 2SLS from calendar dates in 1966 onward. The run applies the user's MLB and NBA work-stoppage and COVID exclusions, plus MLB 2021 and NBA 2021-22 novelty exclusions. The prompt said MLB twice for the 2021-22 season; the run interprets that as NBA 2021-22, as described in its report. See `saturday_iv_1966_strike_exclusions_plan.md` for the complete rule set.
+
+The 2SLS uses home-team-by-season and away-team-by-season effects, year-month effects, rest and lagged form controls, and two-way home-team/date clustered inference. It reports classical partial F alongside clustered Wald F. Calendar-year-by-week effects were omitted because dense residualization of thousands of weekly indicators is impractical for the expanded sample. Results and paper-ready PDF/SVG/PNG figures are isolated in `results/saturday_iv_1966_strike_covid_excluded/`.
+
+Reproduce from the repository root with:
+
+```text
+python scripts/second_stage_update/saturday_iv_1966_strike_exclusions.py
+```

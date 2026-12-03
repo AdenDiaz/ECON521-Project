@@ -1,0 +1,54 @@
+{
+  "source_branch": "main",
+  "source_commit_before_results_commit": "c334cb572cde133e9e4071cd845a85d5b7d975df",
+  "run_utc": "2026-12-03T04:47:03.921552+00:00",
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "patsy": "1.0.3",
+    "pyhdfe": "0.2.1",
+    "linearmodels": "7.1",
+    "matplotlib": "3.11.2"
+  },
+  "analysis_scope": "1966 onward, Saturday-only instrument; excludes requested MLB and NBA work-stoppage, COVID, and novelty seasons",
+  "exclusions": {
+    "MLB": [
+      "1972",
+      "1981",
+      "1995",
+      "2020",
+      "2021"
+    ],
+    "NBA": [
+      "1998-99",
+      "2011-12",
+      "2020-21",
+      "2021-22"
+    ],
+    "NBA_COVID_date_window": "2020-03-13 through 2021-06-30 inclusive",
+    "interpretation_note": "The user's 2021-22 novelty sentence repeated MLB; interpreted as NBA 2021-22."
+  },
+  "omitted_sensitivity": "calendar-year-by-week fixed effects; dense residualization of thousands of weekly indicators was impractical at this expanded historical sample size",
+  "inference": "two-way current-home-team/stored-date clustered CGM covariance with CR1 corrections and absorbed-FE rank correction; t df=min(cluster counts)-1",
+  "files": {
+    "Data\\processed\\mlb_first_stage_sample.csv": "e89039ff7f47fdba248c8da98b6bcf449707e8d2e4f7d7e53e504be4638a6878",
+    "Data\\processed\\mlb_games_clean.csv": "325e53d4e700897a5ab9fc3d24115d809e54e68ad7ed51044729c6cc91cc4d2b",
+    "Data\\processed\\nba_first_stage_sample.csv": "2457100893766fb0cead9ee0bbff7b98f5425c2bf417cfaf6c75627579e5b391",
+    "Data\\processed\\nba_games_clean.csv": "b24ace62d15b1eb977ec3c85778e14eb42a2f6129ee043c531a908ccfb01f5c8",
+    "Data\\processed\\nfl_games_clean.csv": "413d7e2bfeff21f877783d49b301ab65f739a673a7e50055eedb9e2843525913",
+    "Data\\raw\\MLB Data.csv": "9f5e08ec139ab7b858e8bd592ac817b19a444c91138326b01b8ef03d95254894",
+    "Data\\raw\\NBA Data.csv": "18e22e186af6074ce3897b9129d1f0a7f82452fce43bea4e23498ab865a0752d",
+    "Data\\raw\\NFL Data.csv": "8ce3934222b8eb4fe05a57b217c2075ebc90c8870800b849cfa21bfb1d6a4ed0",
+    "results\\instrument_candidates\\all_candidate_inventory.csv": "bb6bf035e2547541b5fe30d33eceb115f739f78e207ea211f00cff10c850a38c",
+    "scripts\\second_stage_update\\compare_weekend_saturday_iv.py": "53383667a26800b2322dc897de512f51f7ccfb098a5cd8bcf877a93bc489dd0d",
+    "scripts\\second_stage_update\\requirements.lock.txt": "74a8cc6e1b581529d0bf1e494b4aa7d92e915f26279e233f6b4169a7f4f02af7",
+    "scripts\\second_stage_update\\saturday_iv_1966_strike_exclusions.py": "d70645d43008e5b6d158be4c47dacf012262587bfb101b40e864c5e25b130969",
+    "scripts\\second_stage_update\\saturday_iv_1966_strike_exclusions_plan.md": "8eb07088523cde81df8275eb5d4c8582e99cfc6fff4cae012504c80ab3ea7496",
+    "scripts\\second_stage_update\\weekend_iv.py": "81c13afb26dfa8502111c745da186fe14a1ea9b59f22889826548b7ceee60b08",
+    "scripts\\prepare_data.py": "e966125e1d04085e877968bdab05088d36e9c5c760594c372828d977c1fa7000",
+    "results\\cleaning\\data_coverage.csv": "b518d27801e113a7b34b84bcc597922b70cc84cb09c30f4a16ea11d11f5b2e26"
+  },
+  "post_estimation_artifact_updates": "Report count table and Overleaf caption were refreshed; coefficient estimation outputs were not changed."
+}

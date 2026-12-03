@@ -52,6 +52,16 @@ In the main year-month fixed-effects model, Saturday raises recorded attendance 
 
 Reproduce with `python scripts/second_stage_update/saturday_iv_1970.py`. It writes to `results/saturday_iv_1970_covid_excluded/` without overwriting earlier results.
 
+## December 2 1966-start Saturday-only analysis with requested exclusions
+
+The [new report](results/saturday_iv_1966_strike_covid_excluded/analysis_report.md) reruns MLB and NBA analyses from January 1, 1966 using Saturday as the attendance instrument. It uses 1966 as the requested 20-year fan-culture buildup from the NBA's 1946 inaugural season. It omits MLB seasons 1972, 1981, 1995, 2020, and 2021, and NBA seasons 1998-99, 2011-12, 2020-21, and 2021-22. The NBA COVID window begins March 13, 2020 and ends June 30, 2021. The prompt repeated MLB for the 2021-22 novelty year; this run interprets that as NBA 2021-22 and records the choice in its report and audit.
+
+In the main year-month fixed-effects specification, Saturday shifts adjusted attendance by 5,619 fans in MLB (classical partial F 10,931.59; two-way home-team/date clustered Wald F 243.47) and 1,180 fans in the NBA (classical partial F 2,491.84; clustered Wald F 110.10). Main Ns are 117,673 MLB games and 55,584 NBA games. The 2SLS estimates are +0.038 percentage points per 1,000 fans for MLB (95% clustered interval -0.076 to +0.152) and -0.070 for NBA (-1.060 to +0.921). Both intervals include zero.
+
+Paper-ready vector figures are saved as PDF and SVG in [`results/saturday_iv_1966_strike_covid_excluded/figures/`](results/saturday_iv_1966_strike_covid_excluded/figures/); the folder also includes high-resolution PNG previews and Overleaf snippets. Raw-file counts, processed counts, per-sample Ns, summary statistics, row manifests, sensitivity estimates, candidate inventory, AR sets, library checks, exclusion audit, and provenance are included in the result folder. Calendar-year-by-week fixed effects were omitted because the existing dense residualization across thousands of weekly indicators is impractical at this sample size.
+
+Reproduce with `python scripts/second_stage_update/saturday_iv_1966_strike_exclusions.py`; see the [prespecified run plan](scripts/second_stage_update/saturday_iv_1966_strike_exclusions_plan.md). Earlier result folders remain unchanged.
+
 ## League scope
 
 - **MLB and NBA:** historical first stages and new preliminary game-outcome models.
