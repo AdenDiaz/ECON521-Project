@@ -1,0 +1,10 @@
+league,instrument,specification,raw_file_rows,raw_rows_in_requested_seasons,processed_rows_in_requested_seasons,estimation_sample_n,home_team_clusters,date_clusters,source_rows_in_paired_manifest
+MLB,saturday,main,226221,14797,14791,14430,30,1069,14430
+MLB,saturday,pooled_month,226221,14797,14791,14430,30,1069,14430
+MLB,saturday,calendar_week,226221,14797,14791,14430,30,1069,14430
+MLB,saturday,recorded_hour,226221,14797,14791,14430,30,1069,14430
+MLB,saturday,no_doubleheaders,226221,14797,14791,14163,30,1069,14163
+NBA,saturday,main,71827,8426,7879,7281,30,970,7281
+NBA,saturday,pooled_month,71827,8426,7879,7281,30,970,7281
+NBA,saturday,calendar_week,71827,8426,7879,7281,30,970,7281
+NBA,saturday,recorded_hour,71827,8426,7879,7281,30,970,7281

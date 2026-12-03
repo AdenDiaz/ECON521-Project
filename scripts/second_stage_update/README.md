@@ -93,3 +93,16 @@ Reproduce from the repository root with:
 ```text
 python scripts/second_stage_update/saturday_iv_1966_strike_exclusions.py
 ```
+
+
+## December 3 2013-2018 season-window analysis
+
+`saturday_iv_2013_2018.py` estimates Saturday-only first stages, reduced forms, OLS comparisons, and 2SLS for MLB 2013-2018 and NBA 2013-14 through 2018-19. NBA season IDs 2013-2018 denote seasons beginning in those years. No other current-game date or season exclusions are applied.
+
+The model retains home-team-by-season and away-team-by-season effects, year-month effects, and the established rest/prior-form controls. Sensitivities include pooled month, calendar-year/week, recorded hour, and (MLB only) dropping identified doubleheaders. Both classical partial F and two-way home-team/date clustered Wald F are reported. Paper-ready vector figures and all run artifacts are isolated under `results/saturday_iv_2013_2018/`.
+
+Reproduce from the repository root with:
+
+```text
+python scripts/second_stage_update/saturday_iv_2013_2018.py
+```

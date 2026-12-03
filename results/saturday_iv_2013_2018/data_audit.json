@@ -1,0 +1,148 @@
+{
+  "MLB": {
+    "league": "MLB",
+    "raw_source": {
+      "raw_file": "Data\\raw\\MLB Data.csv",
+      "raw_file_rows": 226221,
+      "requested_season_ids": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "raw_rows_in_requested_seasons": 14797,
+      "raw_rows_by_season": {
+        "2013": 2470,
+        "2014": 2463,
+        "2015": 2466,
+        "2016": 2464,
+        "2017": 2469,
+        "2018": 2465
+      },
+      "raw_date_min_in_window": "2013-03-31 00:00:00",
+      "raw_date_max_in_window": "2018-10-28 00:00:00",
+      "raw_rows_with_missing_or_unparsed_date": 0
+    },
+    "requested_season_ids": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "requested_season_labels": "2013-2018",
+    "processed_rows_in_requested_seasons": 14791,
+    "processed_rows_by_season": {
+      "2013": 2469,
+      "2014": 2462,
+      "2015": 2465,
+      "2016": 2463,
+      "2017": 2468,
+      "2018": 2464
+    },
+    "regular_season_rows_in_requested_seasons": 14576,
+    "selection_rule": "Current game season_id must be one of the six requested seasons; no additional date or season exclusions are applied.",
+    "valid_attendance_rows_after_season_filter": 14737,
+    "regular_decisive_rows_missing_lag_controls": 91,
+    "main_n": 14430,
+    "main_date_min": "2013-04-02 00:00:00",
+    "main_date_max": "2018-09-30 00:00:00",
+    "main_season_ids": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "main_weekend_n": 4702,
+    "main_saturday_n": 2362,
+    "main_attendance_mean": 30010.106029106028,
+    "main_attendance_sd": 9913.480248139043,
+    "main_home_win_mean": 0.5349272349272349,
+    "main_weekend_raw_mean_attendance": 33613.467247979584,
+    "main_saturday_raw_mean_attendance": 34775.316680779004,
+    "main_non_saturday_raw_mean_attendance": 29077.438846536294,
+    "bad_nba_prior_tied_scores_by_side": {
+      "home": 0,
+      "away": 0
+    },
+    "main_attendance_units": "recorded fans; no capacity normalization or paid-versus-present validation"
+  },
+  "NBA": {
+    "league": "NBA",
+    "raw_source": {
+      "raw_file": "Data\\raw\\NBA Data.csv",
+      "raw_file_rows": 71827,
+      "requested_season_ids": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "raw_rows_in_requested_seasons": 8426,
+      "raw_rows_by_season": {
+        "2013": 1427,
+        "2014": 1418,
+        "2015": 1416,
+        "2016": 1405,
+        "2017": 1382,
+        "2018": 1378
+      },
+      "raw_date_min_in_window": "2013-10-05 19:00:00",
+      "raw_date_max_in_window": "2019-06-13 21:00:00",
+      "raw_rows_with_missing_or_unparsed_date": 0
+    },
+    "requested_season_ids": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "requested_season_labels": "2013-14 through 2018-19",
+    "processed_rows_in_requested_seasons": 7879,
+    "processed_rows_by_season": {
+      "2013": 1319,
+      "2014": 1311,
+      "2015": 1316,
+      "2016": 1309,
+      "2017": 1312,
+      "2018": 1312
+    },
+    "regular_season_rows_in_requested_seasons": 7380,
+    "selection_rule": "Current game season_id must be one of the six requested seasons; no additional date or season exclusions are applied.",
+    "valid_attendance_rows_after_season_filter": 7878,
+    "regular_decisive_rows_missing_lag_controls": 98,
+    "main_n": 7281,
+    "main_date_min": "2013-10-31 20:00:00",
+    "main_date_max": "2019-04-10 22:30:00",
+    "main_season_ids": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+    ],
+    "main_weekend_n": 2028,
+    "main_saturday_n": 1124,
+    "main_attendance_mean": 17789.31163301744,
+    "main_attendance_sd": 2250.3328610899302,
+    "main_home_win_mean": 0.5822002472187886,
+    "main_weekend_raw_mean_attendance": 18216.913214990138,
+    "main_saturday_raw_mean_attendance": 18381.40925266904,
+    "main_non_saturday_raw_mean_attendance": 17681.220399545233,
+    "bad_nba_prior_tied_scores_by_side": {
+      "home": 0,
+      "away": 0
+    },
+    "main_attendance_units": "recorded fans; no capacity normalization or paid-versus-present validation"
+  }
+}

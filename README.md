@@ -62,6 +62,16 @@ Paper-ready vector figures are saved as PDF and SVG in [`results/saturday_iv_196
 
 Reproduce with `python scripts/second_stage_update/saturday_iv_1966_strike_exclusions.py`; see the [prespecified run plan](scripts/second_stage_update/saturday_iv_1966_strike_exclusions_plan.md). Earlier result folders remain unchanged.
 
+## December 3 2013-2018 season-window analysis
+
+The [new report](results/saturday_iv_2013_2018/analysis_report.md) reruns the MLB and NBA first stage, reduced form, OLS comparison, and 2SLS using Saturday as the instrument. It includes MLB seasons 2013-2018 and NBA seasons 2013-14 through 2018-19 (season IDs 2013-2018), with no additional date or season exclusions inside that window.
+
+In the main year-month fixed-effects specification, Saturday raises adjusted attendance by 5,789 fans in MLB (classical partial F 2,203.38; two-way home-team/date clustered Wald F 127.58) and 810 fans in the NBA (classical partial F 384.36; clustered Wald F 28.19). Main Ns are 14,430 MLB games and 7,281 NBA games. The 2SLS estimates are +0.241 percentage points per 1,000 fans for MLB (95% clustered interval -0.146 to +0.629) and +0.635 for NBA (-3.232 to +4.502). Both intervals include zero. Calendar-year-by-week fixed-effects sensitivities were feasible and are included in this shorter-window run.
+
+The folder includes raw/processed season counts, per-specification sample counts and manifests, summary statistics, model outputs, diagnostics, and provenance. Paper-ready figures are vector PDF and SVG with high-resolution PNG previews and [Overleaf snippets](results/saturday_iv_2013_2018/figures/overleaf_figure_snippets.tex).
+
+Reproduce with `python scripts/second_stage_update/saturday_iv_2013_2018.py`; see the [analysis plan](scripts/second_stage_update/saturday_iv_2013_2018_plan.md). Earlier analyses remain in place.
+
 ## League scope
 
 - **MLB and NBA:** historical first stages and new preliminary game-outcome models.
