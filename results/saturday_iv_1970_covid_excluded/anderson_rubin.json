@@ -1,0 +1,240 @@
+[
+  {
+    "league": "MLB",
+    "specification": "main",
+    "confidence_level": 0.95,
+    "test": "single-instrument two-way clustered Anderson-Rubin t/F inversion",
+    "coefficient_units": "probability per 1,000 attendees",
+    "t_df": 34,
+    "confidence_set": {
+      "type": "bounded_interval",
+      "endpoints": [
+        -0.0005018112178766651,
+        0.0018492764058587574
+      ]
+    },
+    "zero_null_p": 0.26357600658004615,
+    "covariance_rf_fs": [
+      [
+        1.0751338178830853e-05,
+        -0.00014737602007596734
+      ],
+      [
+        -0.00014737602007596734,
+        0.12644136964203326
+      ]
+    ],
+    "quadratic": [
+      32.87696752575742,
+      -0.04430056922737587,
+      -3.0509419682598748e-05
+    ],
+    "caveat": "weak-IV robust conditional on valid instrument; cluster asymptotics with few home-team clusters",
+    "instrument": "saturday",
+    "instrument_label": "Saturday-only"
+  },
+  {
+    "league": "MLB",
+    "specification": "pooled_month",
+    "confidence_level": 0.95,
+    "test": "single-instrument two-way clustered Anderson-Rubin t/F inversion",
+    "coefficient_units": "probability per 1,000 attendees",
+    "t_df": 34,
+    "confidence_set": {
+      "type": "bounded_interval",
+      "endpoints": [
+        -0.0005280898323934294,
+        0.0019092872256820733
+      ]
+    },
+    "zero_null_p": 0.2690037586619416,
+    "covariance_rf_fs": [
+      [
+        1.1601779785886956e-05,
+        -0.00015108519080876952
+      ],
+      [
+        -0.00015108519080876952,
+        0.12804565150480998
+      ]
+    ],
+    "quadratic": [
+      32.99243735293408,
+      -0.04556906847011144,
+      -3.3265455413781326e-05
+    ],
+    "caveat": "weak-IV robust conditional on valid instrument; cluster asymptotics with few home-team clusters",
+    "instrument": "saturday",
+    "instrument_label": "Saturday-only"
+  },
+  {
+    "league": "MLB",
+    "specification": "recorded_hour",
+    "confidence_level": 0.95,
+    "test": "single-instrument two-way clustered Anderson-Rubin t/F inversion",
+    "coefficient_units": "probability per 1,000 attendees",
+    "t_df": 34,
+    "confidence_set": {
+      "type": "bounded_interval",
+      "endpoints": [
+        -0.000648410048707191,
+        0.0018381524335990462
+      ]
+    },
+    "zero_null_p": 0.3576589636338591,
+    "covariance_rf_fs": [
+      [
+        1.0894633510698293e-05,
+        -0.00017713562230928101
+      ],
+      [
+        -0.00017713562230928101,
+        0.16821256184077377
+      ]
+    ],
+    "quadratic": [
+      29.803223246174003,
+      -0.03545815790236744,
+      -3.552176167963326e-05
+    ],
+    "caveat": "weak-IV robust conditional on valid instrument; cluster asymptotics with few home-team clusters",
+    "instrument": "saturday",
+    "instrument_label": "Saturday-only"
+  },
+  {
+    "league": "MLB",
+    "specification": "no_doubleheaders",
+    "confidence_level": 0.95,
+    "test": "single-instrument two-way clustered Anderson-Rubin t/F inversion",
+    "coefficient_units": "probability per 1,000 attendees",
+    "t_df": 34,
+    "confidence_set": {
+      "type": "bounded_interval",
+      "endpoints": [
+        -0.00026690766478080656,
+        0.001957594259521803
+      ]
+    },
+    "zero_null_p": 0.1345717463040956,
+    "covariance_rf_fs": [
+      [
+        1.0318693608023317e-05,
+        -7.685995137578709e-05
+      ],
+      [
+        -7.685995137578709e-05,
+        0.12245979353589972
+      ]
+    ],
+    "quadratic": [
+      35.16195097306876,
+      -0.059447839155107485,
+      -1.8372010817292848e-05
+    ],
+    "caveat": "weak-IV robust conditional on valid instrument; cluster asymptotics with few home-team clusters",
+    "instrument": "saturday",
+    "instrument_label": "Saturday-only"
+  },
+  {
+    "league": "NBA",
+    "specification": "main",
+    "confidence_level": 0.95,
+    "test": "single-instrument two-way clustered Anderson-Rubin t/F inversion",
+    "coefficient_units": "probability per 1,000 attendees",
+    "t_df": 29,
+    "confidence_set": {
+      "type": "bounded_interval",
+      "endpoints": [
+        -0.007328522030353329,
+        0.013008040340318692
+      ]
+    },
+    "zero_null_p": 0.6107296885144505,
+    "covariance_rf_fs": [
+      [
+        3.232264440854797e-05,
+        -7.906383701164708e-05
+      ],
+      [
+        -7.906383701164708e-05,
+        0.013271198803083917
+      ]
+    ],
+    "quadratic": [
+      1.3284931875354518,
+      -0.0075452013832718445,
+      -0.00012664487057806816
+    ],
+    "caveat": "weak-IV robust conditional on valid instrument; cluster asymptotics with few home-team clusters",
+    "instrument": "saturday",
+    "instrument_label": "Saturday-only"
+  },
+  {
+    "league": "NBA",
+    "specification": "pooled_month",
+    "confidence_level": 0.95,
+    "test": "single-instrument two-way clustered Anderson-Rubin t/F inversion",
+    "coefficient_units": "probability per 1,000 attendees",
+    "t_df": 29,
+    "confidence_set": {
+      "type": "bounded_interval",
+      "endpoints": [
+        -0.00772393230790242,
+        0.013049291263704318
+      ]
+    },
+    "zero_null_p": 0.63638774825389,
+    "covariance_rf_fs": [
+      [
+        3.341520145198628e-05,
+        -6.294361546837453e-05
+      ],
+      [
+        -6.294361546837453e-05,
+        0.013080203705097855
+      ]
+    ],
+    "quadratic": [
+      1.3110857310799824,
+      -0.006982002139830862,
+      -0.00013214674636279872
+    ],
+    "caveat": "weak-IV robust conditional on valid instrument; cluster asymptotics with few home-team clusters",
+    "instrument": "saturday",
+    "instrument_label": "Saturday-only"
+  },
+  {
+    "league": "NBA",
+    "specification": "recorded_hour",
+    "confidence_level": 0.95,
+    "test": "single-instrument two-way clustered Anderson-Rubin t/F inversion",
+    "coefficient_units": "probability per 1,000 attendees",
+    "t_df": 29,
+    "confidence_set": {
+      "type": "bounded_interval",
+      "endpoints": [
+        -0.007299695813009003,
+        0.013319685617470083
+      ]
+    },
+    "zero_null_p": 0.5864958885651109,
+    "covariance_rf_fs": [
+      [
+        3.310033152566782e-05,
+        -6.302360613364002e-05
+      ],
+      [
+        -6.302360613364002e-05,
+        0.013226539195803065
+      ]
+    ],
+    "quadratic": [
+      1.3210246850959724,
+      -0.00795255513571916,
+      -0.00012844277217548055
+    ],
+    "caveat": "weak-IV robust conditional on valid instrument; cluster asymptotics with few home-team clusters",
+    "instrument": "saturday",
+    "instrument_label": "Saturday-only"
+  }
+]

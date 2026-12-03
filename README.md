@@ -44,6 +44,14 @@ The Saturday-only 2SLS estimates are +0.209 percentage points per 1,000 fans for
 
 Reproduce with `python scripts/second_stage_update/covid_excluded_iv.py`. It writes only to `results/weekend_saturday_iv_covid_excluded/`.
 
+## December 2 1970-start Saturday-only analysis
+
+The [new report](results/saturday_iv_1970_covid_excluded/analysis_report.md) reruns the MLB and NBA first stage, reduced form, and 2SLS using Saturday-only as the instrument. The estimation window begins in 1970 for both leagues; current games dated March 10, 2020 through August 1, 2021, inclusive, are excluded in both. Earlier output folders remain unchanged. The report includes estimates, both classical partial F and two-way clustered Wald F, sample counts, summary statistics, sensitivity estimates, Anderson–Rubin sets, figures, and provenance. The [reproduction script](scripts/second_stage_update/saturday_iv_1970.py) and [analysis plan](scripts/second_stage_update/saturday_iv_1970_plan.md) document the run.
+
+In the main year-month fixed-effects model, Saturday raises recorded attendance by 5,779 fans in MLB (classical partial F 11,866.30; two-way clustered Wald F 264.15) and 1,176 fans in the NBA (classical partial F 2,611.95; two-way clustered Wald F 104.29). The 2SLS estimates are +0.064 percentage points per 1,000 fans for MLB (95% home-team/date clustered interval −0.052 to +0.181; N=117,440) and +0.249 for NBA (−0.747 to +1.244; N=56,633). Both intervals include zero, so neither estimate is statistically distinguishable from zero. The calendar-year-by-week sensitivity was omitted because its thousands of weekly indicators made the existing dense residualization impractical at this sample size; this omission is documented in the report and is unrelated to the outcomes.
+
+Reproduce with `python scripts/second_stage_update/saturday_iv_1970.py`. It writes to `results/saturday_iv_1970_covid_excluded/` without overwriting earlier results.
+
 ## League scope
 
 - **MLB and NBA:** historical first stages and new preliminary game-outcome models.
