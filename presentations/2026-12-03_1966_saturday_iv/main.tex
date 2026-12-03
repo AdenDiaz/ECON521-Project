@@ -1,0 +1,490 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usetheme{Boadilla}
+\usefonttheme{professionalfonts}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,tabularx,graphicx,amsmath,array}
+\graphicspath{{figures/}{./}}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+
+\definecolor{Navy}{HTML}{17324D}
+\definecolor{Teal}{HTML}{168A83}
+\definecolor{Gold}{HTML}{C17B28}
+\definecolor{Mist}{HTML}{EFF4F6}
+\definecolor{Slate}{HTML}{526273}
+\definecolor{PaleTeal}{HTML}{E6F2F0}
+\definecolor{PaleGold}{HTML}{F7F0E5}
+
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{title}{fg=Navy}
+\setbeamercolor{frametitle}{fg=Navy,bg=white}
+\setbeamercolor{normal text}{fg=Navy,bg=white}
+\setbeamercolor{block title}{fg=white,bg=Navy}
+\setbeamercolor{block body}{fg=Navy,bg=Mist}
+\setbeamercolor{alertblock title}{fg=white,bg=Gold}
+\setbeamercolor{alertblock body}{fg=Navy,bg=PaleGold}
+\setbeamercolor{author in head/foot}{fg=Slate,bg=Mist}
+\setbeamercolor{date in head/foot}{fg=Slate,bg=Mist}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{Teal}\raisebox{0.15ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.84\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=1em]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertsectionhead
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.16\paperwidth,ht=2.6ex,dp=1.1ex,rightskip=1em plus1fil]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}%
+}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Teal}
+
+\title[Fans and home-team performance]{Do more fans help the home team win?}
+\subtitle{Attendance, schedule timing, and home-team performance in MLB and the NBA}
+\author{ECON521 Project}
+\institute{ECON521 -- Causal Econometrics}
+\date{1966-start analysis}
+
+\newcommand{\pp}{\,\text{pp}}
+\newcommand{\smallnote}[1]{{\tiny\color{Slate}#1}}
+\newcommand{\emphteal}[1]{{\color{Teal}\bfseries #1}}
+\newcommand{\emphgold}[1]{{\color{Gold}\bfseries #1}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{0.7cm}
+  {\color{Teal}\rule{1.15cm}{2.5pt}}\\[0.55cm]
+  {\LARGE\bfseries\color{Navy}\inserttitle\par}
+  \vspace{0.25cm}
+  {\large\color{Slate}\insertsubtitle\par}
+  \vspace{1.05cm}
+  \begin{beamercolorbox}[wd=.75\textwidth,sep=0.35cm,rounded=true]{block body}
+    \textbf{Research design}\quad Saturday-only attendance instrument\\[0.15cm]
+    \textbf{Sample}\quad MLB and NBA regular-season games, 1966 onward\\[0.15cm]
+    \textbf{Question}\quad Does attendance change the probability of a home win?
+  \end{beamercolorbox}
+  \vfill
+  {\color{Slate}\normalsize\insertauthor\hfill\insertinstitute\par}
+  \vspace{0.15cm}
+  {\color{Slate}\small\insertdate\par}
+\end{frame}
+
+\section{Motivation}
+\begin{frame}{Motivation: why start in 1966 and omit stoppage seasons?}
+  \begin{block}{Start date}
+    The NBA recognizes 1946 as its inaugural season. Beginning in 1966 allows 20 years for team identity and fan attachment to develop. This motivates the sample boundary; it is not an estimated maturation effect.
+  \end{block}
+  \vspace{0.12cm}
+  \begin{block}{Work stoppages and attendance drops}
+    In each omitted labor-stoppage season, mean attendance per regular-season game fell relative to the preceding season.
+  \end{block}
+  \vspace{-0.12cm}
+  \centering
+  \small
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    League & Season omitted & Prior-season mean & Omitted-season mean & Change\\
+    \midrule
+    MLB & 1972 & 16,387 & 15,963 & $-2.6\%$\\
+    MLB & 1981 & 21,441 & 19,755 & $-7.9\%$\\
+    MLB & 1995 & 31,596 & 25,272 & $-20.0\%$\\
+    NBA & 1998--99 & 17,135 & 16,738 & $-2.3\%$\\
+    NBA & 2011--12 & 17,323 & 17,274 & $-0.3\%$\\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  \smallnote{Attendance means in fans per game, computed from cleaned regular-season records; comparison is with the prior season.}
+\end{frame}
+
+\begin{frame}{Motivation: exclude pandemic restrictions and reopening}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \begin{block}{MLB}
+        \begin{itemize}
+          \item \textbf{2020:} shortened season and severe attendance restrictions; omit the full season.
+          \item \textbf{2021:} partial-capacity reopening and a potential return-to-the-ballpark novelty effect; omit the full season.
+        \end{itemize}
+      \end{block}
+    \column{.48\textwidth}
+      \begin{block}{NBA}
+        \begin{itemize}
+          \item Omit games dated \textbf{March 13, 2020--June 30, 2021}, covering pandemic disruption and the 2020--21 season.
+          \item Omit \textbf{2021--22} to avoid a possible reopening/novelty response as arenas returned toward normal capacity.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+  \vspace{0.26cm}
+  \begin{alertblock}{Motivation for the exclusions}
+    These periods combine unusual capacity limits, game interruptions, and an atypical return to live attendance. Removing them focuses the main estimate on ordinary attendance conditions.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Motivation: two leagues and a Saturday instrument}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \begin{block}{From four leagues to two}
+        The project began across MLB, NBA, NFL, and NHL; historical coverage and comparability narrowed usable analysis to MLB and NBA. The NFL offers little weekday variation: about 89\% of its games are on weekends, mostly Sundays.
+      \end{block}
+      \begin{block}{Why Saturday instead of weekend?}
+        Saturday may raise attendance when more fans are free. NBA Sunday games are typically at night; a weekend instrument would also capture that time and routine pattern. Saturday narrows the contrast.
+      \end{block}
+      \small\color{Slate}Residual concern: Saturday can affect game conditions directly.
+    \column{.48\textwidth}
+      \centering
+      \includegraphics[width=.92\linewidth]{attendance_by_weekday.pdf}
+      \vspace{-0.05cm}
+      \smallnote{Mean attendance by weekday in the main samples.}
+  \end{columns}
+\end{frame}
+
+\section{Literature}
+\begin{frame}{Literature: Ganz and Allsop (2024)}
+  \begin{columns}[T,onlytextwidth]
+    \column{.54\textwidth}
+      \begin{block}{Their question and design}
+        \begin{itemize}
+          \item Estimate how fans affect NBA home-court advantage during the 2020--21 season.
+          \item Instrument actual attendance with the maximum attendance permitted under local restrictions.
+          \item Outcome: home team's point margin, rather than win probability.
+        \end{itemize}
+      \end{block}
+      \begin{block}{Their main result}
+        Their fixed-effects IV estimate is about \emphteal{+1.74 points in home margin per 1,000 fans}. They argue that attendance restrictions were set by public-health authorities and that league protocols limited other channels.
+      \end{block}
+    \column{.38\textwidth}
+      \begin{alertblock}{How this project relates}
+        This study asks about a longer-run sample and a binary win outcome under ordinary attendance. Its estimates are not directly comparable to a point-margin effect identified from pandemic-era capacity limits.
+      \end{alertblock}
+      \vspace{0.12cm}
+      \small\color{Slate}
+      \textbf{Reference}\\
+      Ganz, S. C. and K. Allsop (2024). ``A Mere Fan Effect on Home-Court Advantage.'' \emph{Journal of Sports Economics}, 25(1), 30--53.\\
+      \href{https://doi.org/10.1177/15270025231200890}{doi:10.1177/15270025231200890}
+  \end{columns}
+\end{frame}
+
+\section{Data}
+\begin{frame}{Data: historical game files and estimation samples}
+  \begin{columns}[T,onlytextwidth]
+    \column{.5\textwidth}
+      \begin{block}{Game-level sources}
+        \begin{itemize}
+          \item MLB: historical game and attendance records from the MLB Stats Format source.
+          \item NBA: Historical NBA Data game file.
+          \item Current observations are regular-season games with positive valid attendance, decisive outcomes, and complete pregame controls.
+        \end{itemize}
+      \end{block}
+      \vspace{0.12cm}
+      \scriptsize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Sample count & MLB & NBA\\
+        \midrule
+        Raw rows in source file & 226,221 & 71,827\\
+        Raw rows dated 1966+ & 131,748 & 66,679\\
+        Raw rows after requested exclusions & 122,977 & 61,970\\
+        \textbf{Main estimation N} & \textbf{117,673} & \textbf{55,584}\\
+        \bottomrule
+      \end{tabular}
+    \column{.48\textwidth}
+      \begin{block}{Main-sample snapshot}
+        \centering
+        \scriptsize
+        \begin{tabular}{@{}lrr@{}}
+          \toprule
+          & MLB & NBA\\
+          \midrule
+          Mean attendance & 26,302 & 14,981\\
+          Attendance SD & 12,350 & 4,869\\
+          Home-win share & 53.7\% & 61.2\%\\
+          Saturday share & 16.4\% & 16.6\%\\
+          Weekend share & 32.7\% & 29.4\%\\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{0.12cm}
+      \begin{alertblock}{Coverage}
+        MLB: Apr. 13, 1966--Sep. 28, 2025\\
+        NBA: Jan. 1, 1966--Apr. 13, 2025
+      \end{alertblock}
+  \end{columns}
+  \vfill
+  \smallnote{Raw counts are before regular-season, attendance-quality, outcome, and control-completeness filters. The full summary-statistics table is in the appendix.}
+\end{frame}
+
+\section{Strategy}
+\begin{frame}{Strategy: use Saturday scheduling to shift attendance}
+  \vspace{0.12cm}
+  \begin{alertblock}{Identifying assumption}
+    Conditional on the included fixed effects and pregame controls, Saturday affects the current home-win outcome only through its effect on recorded attendance.
+  \end{alertblock}
+  \vspace{0.22cm}
+  \centering
+  \begin{beamercolorbox}[wd=.23\textwidth,sep=.28cm,center,rounded=true]{block body}
+    \large\textbf{Saturday}\\[-0.02cm]\small stored game date
+  \end{beamercolorbox}
+  \hfill{\color{Teal}\Large$\longrightarrow$}\hfill
+  \begin{beamercolorbox}[wd=.29\textwidth,sep=.28cm,center,rounded=true]{block body}
+    \large\textbf{Attendance}\\[-0.02cm]\small endogenous treatment
+  \end{beamercolorbox}
+  \hfill{\color{Teal}\Large$\longrightarrow$}\hfill
+  \begin{beamercolorbox}[wd=.21\textwidth,sep=.28cm,center,rounded=true]{block body}
+    \large\textbf{Home win}\\[-0.02cm]\small current game
+  \end{beamercolorbox}
+  \vfill
+  \smallnote{Exclusion remains an assumption: scheduling can also change travel, rest, routines, game timing, broadcast exposure, and opponent selection.}
+\end{frame}
+
+\section{Estimation and specification}
+\begin{frame}{Estimation and specification}
+  \begin{block}{First stage and structural equation}
+    \vspace{-0.08cm}
+    \begin{align*}
+      A_g &= \pi Z_g + \alpha_{h\times s} + \gamma_{a\times s} + \delta_{ym} + X_g'\lambda + u_g,\\[-0.04cm]
+      W_g &= \beta\,\widehat{A_g} + \alpha_{h\times s} + \gamma_{a\times s} + \delta_{ym} + X_g'\theta + \varepsilon_g.
+    \end{align*}
+
+    \scriptsize
+    \(W_g=1\) if the home team wins; \(A_g\) is attendance in thousands; \(Z_g=1\) on Saturday. \(X_g\) contains rest, prior-game wins, and signed margins for both teams.
+  \end{block}
+  \vspace{0.12cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.32\textwidth}
+      \begin{block}{Controls}
+        \scriptsize Both teams' rest days, prior-game win, and prior-game signed margin.
+      \end{block}
+    \column{.32\textwidth}
+      \begin{block}{Fixed effects}
+        \scriptsize Home-team-by-season, away-team-by-season, and year-month.
+      \end{block}
+    \column{.32\textwidth}
+      \begin{block}{Inference}
+        \scriptsize Two-way cluster by home team and date; CR1 and absorbed-FE rank corrections; \(t\) df = smaller cluster count minus one.
+      \end{block}
+  \end{columns}
+  \vspace{0.04cm}
+  \begin{alertblock}{How to read the coefficient}
+    \small \(\beta\) is the linear weighted-average effect over attendance shifted by Saturdays; it does not test diminishing returns. The classical partial \(F\) is a first-stage diagnostic; 2SLS inference uses clustered covariance.
+  \end{alertblock}
+\end{frame}
+
+\section{Tests of the design}
+\begin{frame}{Tests of the design: Saturday moves attendance}
+  \begin{columns}[T,onlytextwidth]
+    \column{.59\textwidth}
+      \centering
+      \includegraphics[width=.95\linewidth]{first_stage_shift.pdf}
+      \smallnote{Conditional attendance shift and 95\% two-way home-team/date clustered interval.}
+    \column{.40\textwidth}
+      \vspace{0.08cm}
+      \scriptsize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        & MLB & NBA\\
+        \midrule
+        Saturday shift, fans & +5,619 & +1,180\\
+        Classical partial \(F\) & 10,931.59 & 2,491.84\\
+        Clustered Wald \(F\) & 243.47 & 110.10\\
+        N & 117,673 & 55,584\\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.27cm}
+      \begin{block}{What the F-statistics show}
+        The instrument is strongly related to attendance in both samples. Classical and clustered statistics are both shown; neither tests exclusion.
+      \end{block}
+  \end{columns}
+  \vfill
+  \smallnote{The clustered confidence intervals for the shifts are MLB [+4,888, +6,349] and NBA [+950, +1,411] fans. Clusters: 37/9,688 MLB home teams/dates; 30/8,648 NBA.}
+\end{frame}
+
+\section{Results}
+\begin{frame}{Results: no detectable change in home-win probability}
+  \begin{columns}[T,onlytextwidth]
+    \column{.54\textwidth}
+      \centering
+      \includegraphics[width=.96\linewidth]{2sls_estimates.pdf}
+      \smallnote{2SLS estimates and 95\% two-way clustered intervals. Units: percentage points per 1,000 fans.}
+    \column{.42\textwidth}
+      \vspace{0.03cm}
+      \scriptsize
+      \setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        & MLB & NBA\\
+        \midrule
+        2SLS effect & +0.038 & -0.070\\
+        95\% interval & [-0.076, +0.152] & [-1.060, +0.921]\\
+        Estimation N & 117,673 & 55,584\\
+        Clusters: team/date & 37/9,688 & 30/8,648\\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.35cm}
+      \begin{alertblock}{Reading the estimates}
+        Both intervals include zero. Neither estimate is statistically distinguishable from zero in this specification.
+      \end{alertblock}
+  \end{columns}
+  \vfill
+\end{frame}
+
+\section{Robustness}
+\begin{frame}{Robustness: estimates stay near zero}
+  \begin{columns}[T,onlytextwidth]
+    \column{.50\textwidth}
+      \centering
+      \includegraphics[width=.99\linewidth]{robustness_sensitivity.pdf}
+      \smallnote{Points and 95\% two-way clustered intervals; percentage points per 1,000 fans.}
+    \column{.49\textwidth}
+      \scriptsize
+      \setlength{\tabcolsep}{3.7pt}
+      \renewcommand{\arraystretch}{1.18}
+      \begin{tabular}{@{}llrr@{}}
+        \toprule
+        League & Specification & Estimate & 95\% interval\\
+        \midrule
+        MLB & Main: year-month FE & +0.038 & [-0.076, +0.152]\\
+        MLB & Pooled-month FE & +0.039 & [-0.080, +0.158]\\
+        MLB & Recorded-hour control & +0.033 & [-0.087, +0.154]\\
+        MLB & No doubleheaders & +0.049 & [-0.058, +0.157]\\
+        NBA & Main: year-month FE & -0.070 & [-1.060, +0.921]\\
+        NBA & Pooled-month FE & -0.064 & [-1.069, +0.940]\\
+        NBA & Recorded-hour control & -0.042 & [-1.040, +0.956]\\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.17cm}
+      \begin{block}{Additional inference and sample checks}
+        \small
+        Anderson--Rubin intervals also include zero: MLB [-0.073, +0.157], NBA [-1.060, +0.960]. No-doubleheader MLB N = 113,654; other Ns equal main Ns.
+      \end{block}
+  \end{columns}
+  \vfill
+  \smallnote{Calendar-year-by-week fixed effects were not estimated: thousands of weekly indicators made the dense residualization impractical in this expanded sample. Recorded start time is a sensitivity because scheduled and realized times are not distinguished in the source.}
+\end{frame}
+
+\section{Conclusions}
+\begin{frame}{Conclusions}
+  \begin{block}{What the analysis finds}
+    In the 1966-start sample, Saturday shifts attendance substantially in both leagues, but the 2SLS estimates show no statistically detectable effect on home-win probability.
+  \end{block}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \begin{block}{Relation to Ganz and Allsop}
+        Their outcome is point margin; ours is the probability of a win. Our estimates do not reproduce a positive attendance effect in this sample and outcome.
+      \end{block}
+    \column{.49\textwidth}
+      \begin{alertblock}{What remains unresolved}
+        These results alone cannot establish that Ganz and Allsop's capacity-limit instrument violates exclusion. Exclusion is also uncertain for Saturday because scheduling can affect performance through channels beyond attendance.
+      \end{alertblock}
+  \end{columns}
+  \vspace{0.18cm}
+  \centering
+  {\large\color{Navy}\textbf{Takeaway:} strong first stages, null win-probability estimates, and an identification assumption that still needs scrutiny.}
+\end{frame}
+
+\appendix
+\section{Appendix}
+\begin{frame}{Appendix: summary statistics -- MLB}
+  \scriptsize
+  \setlength{\tabcolsep}{8pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+    \toprule
+    Variable & N & Mean & SD & Min & Max\\
+    \midrule
+    Attendance (fans) & 117,673 & 26,301.63 & 12,350.47 & 413 & 91,032\\
+    Home win (0/1) & 117,673 & 0.537 & 0.499 & 0 & 1\\
+    Weekend indicator & 117,673 & 0.327 & 0.469 & 0 & 1\\
+    Saturday indicator & 117,673 & 0.164 & 0.370 & 0 & 1\\
+    Home rest days & 117,673 & 0.142 & 0.437 & 0 & 8\\
+    Away rest days & 117,673 & 0.143 & 0.439 & 0 & 8\\
+    Home previous-game win & 117,673 & 0.529 & 0.499 & 0 & 1\\
+    Away previous-game win & 117,673 & 0.472 & 0.499 & 0 & 1\\
+    Home previous-game signed margin (runs) & 117,673 & 0.106 & 4.248 & -27 & 22\\
+    Away previous-game signed margin (runs) & 117,673 & -0.103 & 4.262 & -22 & 27\\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.28cm}
+  \smallnote{Main estimation sample after exclusions and completeness filters.}
+\end{frame}
+
+\begin{frame}{Appendix: summary statistics -- NBA}
+  \scriptsize
+  \setlength{\tabcolsep}{8pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+    \toprule
+    Variable & N & Mean & SD & Min & Max\\
+    \midrule
+    Attendance (fans) & 55,584 & 14,981.00 & 4,869.12 & 576 & 68,323\\
+    Home win (0/1) & 55,584 & 0.612 & 0.487 & 0 & 1\\
+    Weekend indicator & 55,584 & 0.294 & 0.455 & 0 & 1\\
+    Saturday indicator & 55,584 & 0.166 & 0.372 & 0 & 1\\
+    Home rest days & 55,584 & 1.228 & 0.999 & 0 & 10\\
+    Away rest days & 55,584 & 0.945 & 0.968 & 0 & 10\\
+    Home previous-game win & 55,584 & 0.501 & 0.500 & 0 & 1\\
+    Away previous-game win & 55,584 & 0.500 & 0.500 & 0 & 1\\
+    Home previous-game signed margin (points) & 55,584 & 0.032 & 13.591 & -68 & 65\\
+    Away previous-game signed margin (points) & 55,584 & -0.017 & 13.654 & -65 & 68\\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.28cm}
+  \smallnote{Main estimation sample after exclusions and completeness filters.}
+\end{frame}
+
+\begin{frame}{Appendix: raw-file exclusions and sample construction}
+  \scriptsize
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \begin{block}{MLB}
+        \begin{tabular}{@{}lr@{}}
+          \toprule
+          Raw source rows & 226,221\\
+          Dated 1966 or later & 131,748\\
+          Removed by season exclusions & 8,771\\
+          Raw rows after exclusions & 122,977\\
+          Clean rows after exclusions & 122,922\\
+          Main estimation sample & 117,673\\
+          \bottomrule
+        \end{tabular}\\[0.1cm]
+        Excluded: 1972, 1981, 1995, 2020, and 2021.
+      \end{block}
+    \column{.48\textwidth}
+      \begin{block}{NBA}
+        \begin{tabular}{@{}lr@{}}
+          \toprule
+          Raw source rows & 71,827\\
+          Dated 1966 or later & 66,679\\
+          Removed by season/date exclusions & 4,709\\
+          Raw rows after exclusions & 61,970\\
+          Clean rows after exclusions & 60,346\\
+          Main estimation sample & 55,584\\
+          \bottomrule
+        \end{tabular}\\[0.1cm]
+        Excluded: 1998--99, 2011--12, Mar. 13, 2020--Jun. 30, 2021, and 2021--22.
+      \end{block}
+  \end{columns}
+  \vspace{0.1cm}
+  \smallnote{The processed sample drops non-regular games, invalid or missing attendance, tied NBA outcomes, and observations missing required pregame controls. Histories and rest are constructed from each team's full cleaned season schedule before current-game exclusions.}
+\end{frame}
+
+\begin{frame}{Appendix: sources and interpretation}
+  \begin{block}{Data and analysis provenance}
+    \small
+    MLB game source: \href{https://github.com/btelle/mlb-stats-format}{MLB Stats Format}.\\
+    NBA game source: \href{https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores}{Historical NBA Data}.\\
+    Results and figures: \texttt{results/saturday\_iv\_1966\_strike\_covid\_excluded/}.\\
+    Reproduction: \texttt{python scripts/second\_stage\_update/saturday\_iv\_1966\_strike\_exclusions.py}.
+  \end{block}
+  \begin{alertblock}{Interpretation limits}
+    Attendance is recorded attendance; paid-versus-present counts and venue capacity normalization are not verified. The Saturday instrument's exclusion restriction cannot be demonstrated from the first-stage F statistics. Estimates should be presented as exploratory IV results conditional on that assumption.
+  \end{alertblock}
+  \vfill
+  \small\color{Slate}
+  Ganz, S. C. and K. Allsop (2024). ``A Mere Fan Effect on Home-Court Advantage.'' \emph{Journal of Sports Economics}, 25(1), 30--53. \href{https://doi.org/10.1177/15270025231200890}{https://doi.org/10.1177/15270025231200890}.
+\end{frame}
+
+\end{document}
